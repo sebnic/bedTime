@@ -1,0 +1,64 @@
+# bedTime
+
+Rappel de coucher pour Linux (GNOME), déclenché par cron.
+
+## Fonctionnement
+
+À l'heure configurée, une boîte de dialogue zenity s'ouvre avec un message et un emoji.
+Deux options :
+- **Rappel dans 10 min** : snooze, la fenêtre se rouvre après 600 secondes
+- **Bonne nuit** : fermeture sans action
+
+## Dépendances
+
+- `zenity` (GTK, inclus dans GNOME)
+- `cronie`
+- `bash >= 4.0`
+
+## Installation via RPM (Fedora/dnf)
+
+Prérequis :
+```
+sudo dnf install rpm-build
+```
+
+Build et installation :
+```
+./build-rpm.sh
+sudo dnf install ~/rpmbuild/RPMS/noarch/bedtime-1.0-1.*.noarch.rpm
+```
+
+L'installateur demande l'heure du coucher et configure le crontab automatiquement.
+Pour reconfigurer l'heure :
+```
+bedtime-setup
+```
+
+Pour désinstaller (supprime aussi l'entrée cron) :
+```
+sudo dnf remove bedtime
+```
+
+## Installation manuelle
+
+1. Rendre les scripts exécutables :
+   ```
+   chmod +x src/bedtime.sh src/bedtime-setup.sh
+   ```
+
+2. Lancer la configuration :
+   ```
+   ./src/bedtime-setup.sh
+   ```
+
+## Structure
+
+```
+bedTime/
+├── README
+├── bedtime.spec          ← spec RPM
+├── build-rpm.sh          ← script de build du RPM
+└── src/
+    ├── bedtime.sh        ← script de rappel principal
+    └── bedtime-setup.sh  ← configurateur interactif (heure + crontab)
+```
